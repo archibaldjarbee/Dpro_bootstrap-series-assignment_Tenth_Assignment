@@ -47,44 +47,60 @@ html(lang='en')
                             // to get an API token!
 
                             form#contactForm(data-sb-form-api-token='API_TOKEN')
-                                .form-floating
-                                    input#name.form-control(
-                                        type='text',
-                                        placeholder='Enter your name...',
-                                        data-sb-validations='required'
-                                    )
-                                    label(for='name') Name
-                                    .invalid-feedback(data-sb-feedback='name:required')
-                                        | A name is required.
-                                .form-floating
-                                    input#email.form-control(
-                                        type='email',
-                                        placeholder='Enter your email...',
-                                        data-sb-validations='required,email'
-                                    )
-                                    label(for='email') Email address
-                                    .invalid-feedback(data-sb-feedback='email:required')
-                                        | An email is required.
-                                    .invalid-feedback(data-sb-feedback='email:email')
-                                        | Email is not valid.
-                                .form-floating
-                                    input#phone.form-control(
-                                        type='tel',
-                                        placeholder='Enter your phone number...',
-                                        data-sb-validations='required'
-                                    )
-                                    label(for='phone') Phone Number
-                                    .invalid-feedback(data-sb-feedback='phone:required')
-                                        | A phone number is required.
-                                .form-floating
-                                    textarea#message.form-control(
-                                        placeholder='Enter your message here...',
-                                        style='height: 12rem;',
-                                        data-sb-validations='required'
-                                    )
-                                    label(for='message') Message
-                                    .invalid-feedback(data-sb-feedback='message:required')
-                                        | A message is required.
+                                .row.mb-3
+                                    .col-sm-3
+                                        label.form-label(for='name') Name
+                                    .col-sm-9
+                                        input#name.form-control(
+                                            type='text',
+                                            placeholder='Enter your name...',
+                                            data-sb-validations='required'
+                                        )
+                                        .invalid-feedback(data-sb-feedback='name:required')
+                                            | A name is required.
+                                .row.mb-3
+                                    .col-sm-3
+                                        label.form-label(for='email') Email
+                                    .col-sm-9
+                                        input#email.form-control(
+                                            type='email',
+                                            placeholder='Enter your email...',
+                                            data-sb-validations='required,email'
+                                        )
+                                        .invalid-feedback(data-sb-feedback='email:required')
+                                            | An email is required.
+                                        .invalid-feedback(data-sb-feedback='email:email')
+                                            | Email is not valid.
+                                .row.mb-3
+                                    .col-sm-3
+                                        label.form-label Sex
+                                    .col-sm-9
+                                        .form-check
+                                            input#man.form-check-input(
+                                                type='radio',
+                                                name='sex',
+                                                value='man',
+                                                checked
+                                            )
+                                            label.form-check-label(for='man') Man
+                                        .form-check
+                                            input#woman.form-check-input(
+                                                type='radio',
+                                                name='sex',
+                                                value='woman'
+                                            )
+                                            label.form-check-label(for='woman') Woman
+                                .row.mb-3
+                                    .col-sm-3
+                                        label.form-label(for='text') Text
+                                    .col-sm-9
+                                        textarea#text.form-control(
+                                            placeholder='Enter your message here...',
+                                            style='height: 12rem;',
+                                            data-sb-validations='required'
+                                        )
+                                        .invalid-feedback(data-sb-feedback='text:required')
+                                            | A message is required.
 
                                 br
 
@@ -109,7 +125,7 @@ html(lang='en')
                                     .text-center.text-danger.mb-3 Error sending message!
 
                                 // Submit Button
-                                button#submitButton.btn.btn-primary.text-uppercase.disabled(type='submit') Send
+                                button#submitButton.btn.btn-primary.text-uppercase.disabled(type='submit') SEND
 
         include includes/footer.pug
 
